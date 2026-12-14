@@ -4,57 +4,57 @@ const LETTERS_LOWER = "abcdefghijklmnopqrstuvwxyz";
 const LETTERS_UPPER = LETTERS_LOWER.toUpperCase();
 const DIGITS = "0123456789";
 const PUNCTUATION = "`~!@#$%^&*()_+-=[]\\{}|;':\",./<>?";
-const ENGLISH_WORDS = [
-  { word: "hello", translation: "你好" },
-  { word: "goodbye", translation: "再见" },
-  { word: "please", translation: "请" },
-  { word: "thanks", translation: "谢谢" },
-  { word: "sorry", translation: "对不起" },
-  { word: "yes", translation: "是；好的" },
-  { word: "no", translation: "不；不是" },
-  { word: "name", translation: "名字" },
-  { word: "friend", translation: "朋友" },
-  { word: "family", translation: "家人；家庭" },
-  { word: "home", translation: "家" },
-  { word: "school", translation: "学校" },
-  { word: "work", translation: "工作" },
-  { word: "time", translation: "时间" },
-  { word: "today", translation: "今天" },
-  { word: "tomorrow", translation: "明天" },
-  { word: "morning", translation: "早上" },
-  { word: "afternoon", translation: "下午" },
-  { word: "evening", translation: "晚上" },
-  { word: "night", translation: "夜晚" },
-  { word: "breakfast", translation: "早餐" },
-  { word: "lunch", translation: "午餐" },
-  { word: "dinner", translation: "晚餐" },
-  { word: "food", translation: "食物" },
-  { word: "water", translation: "水" },
-  { word: "coffee", translation: "咖啡" },
-  { word: "tea", translation: "茶" },
-  { word: "bread", translation: "面包" },
-  { word: "fruit", translation: "水果" },
-  { word: "house", translation: "房子" },
-  { word: "room", translation: "房间" },
-  { word: "door", translation: "门" },
-  { word: "window", translation: "窗户" },
-  { word: "city", translation: "城市" },
-  { word: "street", translation: "街道" },
-  { word: "bus", translation: "公共汽车" },
-  { word: "train", translation: "火车" },
-  { word: "station", translation: "车站" },
-  { word: "shop", translation: "商店" },
-  { word: "price", translation: "价格" },
-  { word: "money", translation: "钱" },
-  { word: "buy", translation: "买" },
-  { word: "sell", translation: "卖" },
-  { word: "happy", translation: "高兴的" },
-  { word: "tired", translation: "疲倦的" },
-  { word: "hungry", translation: "饥饿的" },
-  { word: "hot", translation: "热的" },
-  { word: "cold", translation: "冷的" },
-  { word: "good", translation: "好的" },
-  { word: "weather", translation: "天气" },
+const ENGLISH_SENTENCES = [
+  { sentence: "I wake up at seven every morning.", translation: "我每天早上七点起床。" },
+  { sentence: "I drink a glass of water after I wake up.", translation: "我起床后会喝一杯水。" },
+  { sentence: "She makes coffee for her husband.", translation: "她为丈夫煮咖啡。" },
+  { sentence: "We have breakfast together at home.", translation: "我们在家一起吃早餐。" },
+  { sentence: "He usually takes the bus to work.", translation: "他通常乘公共汽车去上班。" },
+  { sentence: "The bus stop is across the street.", translation: "公共汽车站在街对面。" },
+  { sentence: "I walk to the station with my friend.", translation: "我和朋友一起走去车站。" },
+  { sentence: "The train arrives in ten minutes.", translation: "火车十分钟后到站。" },
+  { sentence: "Please open the window for some fresh air.", translation: "请打开窗户透透新鲜空气。" },
+  { sentence: "It is cold outside, so take your coat.", translation: "外面很冷，所以带上你的外套。" },
+  { sentence: "The weather is beautiful today.", translation: "今天天气很好。" },
+  { sentence: "Would you like some tea or coffee?", translation: "你想喝茶还是咖啡？" },
+  { sentence: "I would like a cup of tea, please.", translation: "请给我一杯茶。" },
+  { sentence: "This bread is fresh and tastes delicious.", translation: "这面包很新鲜，味道很好。" },
+  { sentence: "We are having lunch at a small restaurant.", translation: "我们正在一家小餐馆吃午饭。" },
+  { sentence: "Could I see the menu, please?", translation: "请问可以看一下菜单吗？" },
+  { sentence: "The soup is hot, so be careful.", translation: "汤很烫，请小心。" },
+  { sentence: "I would like to pay by card.", translation: "我想用银行卡付款。" },
+  { sentence: "How much does this shirt cost?", translation: "这件衬衫多少钱？" },
+  { sentence: "The shop closes at nine tonight.", translation: "这家商店今晚九点关门。" },
+  { sentence: "I need to buy some fruit after work.", translation: "下班后我需要买些水果。" },
+  { sentence: "These apples are sweet and fresh.", translation: "这些苹果又甜又新鲜。" },
+  { sentence: "My family lives in a quiet neighborhood.", translation: "我家住在一个安静的社区。" },
+  { sentence: "Their house has a small garden.", translation: "他们的房子有一个小花园。" },
+  { sentence: "Please leave your shoes by the door.", translation: "请把鞋放在门边。" },
+  { sentence: "My room is clean and comfortable.", translation: "我的房间干净又舒适。" },
+  { sentence: "I have a meeting at ten this morning.", translation: "我今天上午十点有个会议。" },
+  { sentence: "Could you help me with this bag?", translation: "你能帮我拿一下这个包吗？" },
+  { sentence: "Of course, I can help you.", translation: "当然，我可以帮你。" },
+  { sentence: "Please call me when you get home.", translation: "你到家后请给我打电话。" },
+  { sentence: "I am looking for the nearest pharmacy.", translation: "我正在找最近的药店。" },
+  { sentence: "Is there a bank near this station?", translation: "这座车站附近有银行吗？" },
+  { sentence: "Go straight and turn left at the corner.", translation: "一直往前走，在拐角处左转。" },
+  { sentence: "Excuse me, where is the bus station?", translation: "打扰一下，汽车站在哪里？" },
+  { sentence: "I am happy to see you again.", translation: "很高兴再次见到你。" },
+  { sentence: "She feels tired after a long day.", translation: "忙了一整天后，她觉得很累。" },
+  { sentence: "We are hungry, so let's make dinner.", translation: "我们饿了，来做晚饭吧。" },
+  { sentence: "He is learning English every day.", translation: "他每天都在学英语。" },
+  { sentence: "Practice a little, and you will improve.", translation: "每天练习一点，你就会进步。" },
+  { sentence: "What time would you like to meet?", translation: "你想几点见面？" },
+  { sentence: "Let's meet in front of the library.", translation: "我们在图书馆门前见吧。" },
+  { sentence: "I will visit my parents tomorrow.", translation: "我明天会去看望父母。" },
+  { sentence: "They are watching a movie at home.", translation: "他们正在家里看电影。" },
+  { sentence: "Please turn off the lights before bed.", translation: "睡觉前请关灯。" },
+  { sentence: "I usually read a book before I sleep.", translation: "我通常睡前会读一本书。" },
+  { sentence: "The children are playing in the park.", translation: "孩子们正在公园里玩。" },
+  { sentence: "Can I sit here for a moment?", translation: "我可以在这里坐一会儿吗？" },
+  { sentence: "That sounds like a good idea.", translation: "听起来是个好主意。" },
+  { sentence: "Thank you for your kindness.", translation: "谢谢你的好意。" },
+  { sentence: "Have a nice day, and see you soon.", translation: "祝你今天愉快，回头见。" },
 ];
 
 class TypingPractice {
@@ -74,7 +74,8 @@ class TypingPractice {
     this.bufferSize = 35;
     this.focused = false;
     this.maxWordLength = 9;
-    this.mode = getLocal("practiceMode") === "english" ? "english" : "programmer";
+    this.mode =
+      getLocal("practiceMode") === "english" ? "english" : "programmer";
     this.totalCharsTyped = getLocal("totalCharsTyped") || 0;
 
     this._initWeights();
@@ -182,14 +183,18 @@ class TypingPractice {
 
   _initBuffers() {
     if (this.mode === "english") {
-      this.targetWords = [];
+      this.targetSentences = [];
       while (
-        this.targetWords.map(({ word }) => word).join(" ").length <
+        this.targetSentences
+          .map(({ sentence }) => sentence)
+          .join(" ").length <
         this.bufferSize * 5
       ) {
-        this.targetWords.push(randomChoice(ENGLISH_WORDS));
+        this.targetSentences.push(randomChoice(ENGLISH_SENTENCES));
       }
-      this.given = this.targetWords.map(({ word }) => word).join(" ");
+      this.given = this.targetSentences
+        .map(({ sentence }) => sentence)
+        .join(" ");
       this.typed = "";
       return;
     }
@@ -330,16 +335,26 @@ class TypingPractice {
     const isEnglish = this.mode === "english";
     this.dom.root.classList.toggle("english-mode", isEnglish);
     this.dom.modeLabel.textContent = isEnglish
-      ? "English words"
+      ? "English sentences"
       : "Programmer practice";
     this.dom.modeButton.textContent = isEnglish
       ? "Switch to programmer practice"
-      : "练习英语单词";
+      : "练习英语句子";
     if (isEnglish) {
-      const wordIndex = this.given.slice(0, this.typed.length).split(" ").length - 1;
-      const currentWord = this.targetWords[wordIndex];
-      this.dom.translation.textContent = currentWord
-        ? `${currentWord.word} — ${currentWord.translation}`
+      const currentPosition = this.typed.length;
+      let sentenceIndex = 0;
+      let sentenceStart = 0;
+      while (
+        sentenceIndex < this.targetSentences.length - 1 &&
+        currentPosition >
+          sentenceStart + this.targetSentences[sentenceIndex].sentence.length
+      ) {
+        sentenceStart += this.targetSentences[sentenceIndex].sentence.length + 1;
+        sentenceIndex++;
+      }
+      const currentSentence = this.targetSentences[sentenceIndex];
+      this.dom.translation.textContent = currentSentence
+        ? currentSentence.translation
         : "";
     } else {
       this.dom.translation.textContent = "";
@@ -364,9 +379,9 @@ class TypingPractice {
     const bs = this.bufferSize;
     if (this.given.length < this.typed.length + Math.floor(bs / 2)) {
       if (this.mode === "english") {
-        const nextWord = randomChoice(ENGLISH_WORDS);
-        this.targetWords.push(nextWord);
-        this.given += " " + nextWord.word;
+        const nextSentence = randomChoice(ENGLISH_SENTENCES);
+        this.targetSentences.push(nextSentence);
+        this.given += " " + nextSentence.sentence;
       } else {
         this.given += " " + this._makeRandomWord();
       }
