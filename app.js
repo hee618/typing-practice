@@ -4,11 +4,66 @@ const LETTERS_LOWER = "abcdefghijklmnopqrstuvwxyz";
 const LETTERS_UPPER = LETTERS_LOWER.toUpperCase();
 const DIGITS = "0123456789";
 const PUNCTUATION = "`~!@#$%^&*()_+-=[]\\{}|;':\",./<>?";
+const ENGLISH_WORDS = [
+  { word: "hello", translation: "你好" },
+  { word: "goodbye", translation: "再见" },
+  { word: "please", translation: "请" },
+  { word: "thanks", translation: "谢谢" },
+  { word: "sorry", translation: "对不起" },
+  { word: "yes", translation: "是；好的" },
+  { word: "no", translation: "不；不是" },
+  { word: "name", translation: "名字" },
+  { word: "friend", translation: "朋友" },
+  { word: "family", translation: "家人；家庭" },
+  { word: "home", translation: "家" },
+  { word: "school", translation: "学校" },
+  { word: "work", translation: "工作" },
+  { word: "time", translation: "时间" },
+  { word: "today", translation: "今天" },
+  { word: "tomorrow", translation: "明天" },
+  { word: "morning", translation: "早上" },
+  { word: "afternoon", translation: "下午" },
+  { word: "evening", translation: "晚上" },
+  { word: "night", translation: "夜晚" },
+  { word: "breakfast", translation: "早餐" },
+  { word: "lunch", translation: "午餐" },
+  { word: "dinner", translation: "晚餐" },
+  { word: "food", translation: "食物" },
+  { word: "water", translation: "水" },
+  { word: "coffee", translation: "咖啡" },
+  { word: "tea", translation: "茶" },
+  { word: "bread", translation: "面包" },
+  { word: "fruit", translation: "水果" },
+  { word: "house", translation: "房子" },
+  { word: "room", translation: "房间" },
+  { word: "door", translation: "门" },
+  { word: "window", translation: "窗户" },
+  { word: "city", translation: "城市" },
+  { word: "street", translation: "街道" },
+  { word: "bus", translation: "公共汽车" },
+  { word: "train", translation: "火车" },
+  { word: "station", translation: "车站" },
+  { word: "shop", translation: "商店" },
+  { word: "price", translation: "价格" },
+  { word: "money", translation: "钱" },
+  { word: "buy", translation: "买" },
+  { word: "sell", translation: "卖" },
+  { word: "happy", translation: "高兴的" },
+  { word: "tired", translation: "疲倦的" },
+  { word: "hungry", translation: "饥饿的" },
+  { word: "hot", translation: "热的" },
+  { word: "cold", translation: "冷的" },
+  { word: "good", translation: "好的" },
+  { word: "weather", translation: "天气" },
+];
 
 class TypingPractice {
   constructor(root) {
     this.dom = {
       root: root,
+      modeButton: root.querySelector(".mode-toggle"),
+      modeLabel: root.querySelector(".mode-label"),
+      translation: root.querySelector(".translation"),
       given: root.querySelector(".given"),
       typed: root.querySelector(".typed"),
       input: root.querySelector("input"),
@@ -19,6 +74,7 @@ class TypingPractice {
     this.bufferSize = 35;
     this.focused = false;
     this.maxWordLength = 9;
+    this.mode = getLocal("practiceMode") === "english" ? "english" : "programmer";
     this.totalCharsTyped = getLocal("totalCharsTyped") || 0;
 
     this._initWeights();
@@ -43,6 +99,13 @@ class TypingPractice {
   }
 
   _initEvents() {
+    this.dom.modeButton.addEventListener("click", () => {
+      this.mode = this.mode === "programmer" ? "english" : "programmer";
+      setLocal("practiceMode", this.mode);
+      this._initBuffers();
+      this.focus();
+    });
+
     this.dom.input.addEventListener("focus", () => {
       this.focused = true;
       this.render();
@@ -118,6 +181,19 @@ class TypingPractice {
   }
 
   _initBuffers() {
+    if (this.mode === "english") {
+      this.targetWords = [];
+      while (
+        this.targetWords.map(({ word }) => word).join(" ").length <
+        this.bufferSize * 5
+      ) {
+        this.targetWords.push(randomChoice(ENGLISH_WORDS));
+      }
+      this.given = this.targetWords.map(({ word }) => word).join(" ");
+      this.typed = "";
+      return;
+    }
+
     const words = [];
     while (words.join(" ").length < this.bufferSize * 5) {
       words.push(this._makeRandomWord());
@@ -250,6 +326,24 @@ class TypingPractice {
     });
 
     this.dom.count.innerHTML = this.totalCharsTyped;
+
+    const isEnglish = this.mode === "english";
+    this.dom.root.classList.toggle("english-mode", isEnglish);
+    this.dom.modeLabel.textContent = isEnglish
+      ? "English words"
+      : "Programmer practice";
+    this.dom.modeButton.textContent = isEnglish
+      ? "Switch to programmer practice"
+      : "练习英语单词";
+    if (isEnglish) {
+      const wordIndex = this.given.slice(0, this.typed.length).split(" ").length - 1;
+      const currentWord = this.targetWords[wordIndex];
+      this.dom.translation.textContent = currentWord
+        ? `${currentWord.word} — ${currentWord.translation}`
+        : "";
+    } else {
+      this.dom.translation.textContent = "";
+    }
   }
 
   _renderWeights() {
@@ -269,7 +363,13 @@ class TypingPractice {
     this.totalCharsTyped++;
     const bs = this.bufferSize;
     if (this.given.length < this.typed.length + Math.floor(bs / 2)) {
-      this.given += " " + this._makeRandomWord();
+      if (this.mode === "english") {
+        const nextWord = randomChoice(ENGLISH_WORDS);
+        this.targetWords.push(nextWord);
+        this.given += " " + nextWord.word;
+      } else {
+        this.given += " " + this._makeRandomWord();
+      }
     }
     this.render();
   }

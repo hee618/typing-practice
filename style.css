@@ -207,6 +207,35 @@ button svg {
   margin-top: 4rem;
 }
 
+#practice > .practice-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0;
+}
+
+#practice > .practice-controls > .mode-label {
+  opacity: 0.7;
+}
+
+#practice > .practice-controls > .mode-toggle {
+  border: 2px solid #dfcfbf;
+  border-radius: 0.3rem;
+  padding: 0.4rem 0.7rem;
+  background: #efdfcf;
+}
+
+#practice > .translation {
+  min-height: 1.5em;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+#practice.english-mode > .weights {
+  display: none;
+}
+
 #practice > section {
   width: 100%;
   font-size: 1.25rem;
@@ -225,6 +254,7 @@ button svg {
 }
 
 #practice > section.given {
+  margin-top: 1rem;
   border-bottom: none;
   border-radius: 0.5rem 0.5rem 0 0;
 }
